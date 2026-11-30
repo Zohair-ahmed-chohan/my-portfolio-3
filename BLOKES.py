@@ -1,4 +1,4 @@
-# Making a game using pyhton 
+#Making a game using pyhton 
 # game name is blocks 
 
 
@@ -40,8 +40,10 @@ grid = [
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+
 ]
+
 
 # dwing pen
 pen = turtle.Turtle()
@@ -54,9 +56,9 @@ def draw_grid(pen, grid):
     pen.clear()
     top = 230
     left = -110
-
-    color = ["black", "lightblue", "blue", "orange", "yellow", "green", "purple", "red"]
-
+    
+    colors = ["black", "lightblue", "blue", "orange", "yellow", "green", "purple", "red"]
+    
     for y in range(len(grid)):
         for x in range(len(grid[0])):
             screen_x = left + (x * 20)
@@ -67,6 +69,32 @@ def draw_grid(pen, grid):
             pen.goto(screen_x, screen_y)
             pen.stamp()
 
+
+def check_grid(grid):
+    # Check if each row is full
+    y = 23
+    while y > 0:
+        is_full = True
+        for x in range(0, 12):
+            if grid[y][x] == 0:
+                is_full = False
+                y -= 1
+                break
+        if is_full:
+            global score
+            score += 10
+            draw_score(pen, score)
+            for copy_y in range(y, 0, -1):
+                for copy_x in range(0, 12):
+                    grid[copy_y][copy_x] = grid[copy_y-1][copy_x]
+
+def draw_score(pen, score):
+    pen.color("blue")
+    pen.hideturtle()
+    pen.goto(-75, 350)
+    pen.write("Score: {}".format(score), move=False, align="left", font=("Arial", 24, "normal"))
+    
+
 # creat game shat start 
 shape = Shape()
 
@@ -76,33 +104,38 @@ grid[shape.y][shape.x] = shape.color
 # Draw the grid
 # draw_grid(pen, grid)
 
+
+
+wn.listen()
+wn.onkeypress(lambda: shape.move_left(grid), "a")
+wn.onkeypress(lambda: shape.move_right(grid), "d")
+wn.onkeypress(lambda: shape.rotate(grid), "space")
+
+# Set the score to 0
+score = 0
+
+draw_score(pen, score)
+
+
+
 # main loop 
 while True:
-    wn.update
+    wn.update()
 
     # move the shape 
     #Open Row 
-    #Chek for bottom 
-    if shape.y == 23 - shape.height + 1 :
+    #Chek for bottom
+    if shape.y == 23 - shape.height + 1:
         shape = Shape()
         check_grid(grid)
     # check collioson
     elif shape.can_move(grid):
-        shape.erase_shape(gird)
+        # Erase current shape
+        shape.erase_shape(grid)
 
 
 
 
 wn.mainloop()    
 
-
-
-
-
-
-
-
-
-
-
-
+# add scronig sistum add row clearing  add scroe add controls "a" "d" "space" add bottom dection screate autumatic new blocks add cheking and row shifting 
