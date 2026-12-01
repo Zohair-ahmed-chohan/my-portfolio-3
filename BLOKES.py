@@ -69,7 +69,6 @@ def draw_grid(pen, grid):
             pen.goto(screen_x, screen_y)
             pen.stamp()
 
-
 def check_grid(grid):
     # Check if each row is full
     y = 23
@@ -104,8 +103,6 @@ grid[shape.y][shape.x] = shape.color
 # Draw the grid
 # draw_grid(pen, grid)
 
-
-
 wn.listen()
 wn.onkeypress(lambda: shape.move_left(grid), "a")
 wn.onkeypress(lambda: shape.move_right(grid), "d")
@@ -115,8 +112,6 @@ wn.onkeypress(lambda: shape.rotate(grid), "space")
 score = 0
 
 draw_score(pen, score)
-
-
 
 # main loop 
 while True:
@@ -133,9 +128,32 @@ while True:
         # Erase current shape
         shape.erase_shape(grid)
 
+        # move the shape by 1 
+        shape.y += 1
 
+        #draw the shap again shap
+        shape.draw_shape(grid)
 
+    else:
+        shape = Shape()
+        chek_grid(grid)
+
+    #draw scren
+    draw_grid(pen, grid)
+    draw_score(pen, score)
+
+    time.sleep(delay)
 
 wn.mainloop()    
 
-# add scronig sistum add row clearing  add scroe add controls "a" "d" "space" add bottom dection screate autumatic new blocks add cheking and row shifting 
+
+
+
+
+
+
+
+
+
+
+
