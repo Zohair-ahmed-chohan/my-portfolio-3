@@ -8,3 +8,4 @@ add scronig sistum add row clearing  add scroe add controls "a" "d" "space" add 
 
 add aotu faling movement add colliosion handle new shape creat add score update add fly speed using time.sleep(delay)
 
+Added Shape class manage different block type, Added 8 different block  shapes,random shape,left and right movement
